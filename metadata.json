@@ -1,0 +1,8 @@
+{
+  "name": "DIRECT - P2P Chat",
+  "description": "DIRECT peer-to-peer WebRTC chat application with Windows 95 and Modern themes.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

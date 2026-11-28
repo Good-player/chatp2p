@@ -859,11 +859,12 @@ body.modern .pub-join { color: #60a5fa; font-size: 11px; }
 body.modern .pub-badge { color: #60a5fa; border: 1px solid rgba(96,165,250,.3); background: rgba(96,165,250,.05); border-radius: 99px; }
 
 /* ── TABS ── */
-body.modern .win-tabs { display: flex; border-bottom: 1px solid #23232e; border-top: none; gap: 0; padding: 0 4px; }
+body.modern .win-tabs { display: flex; border: none; border-bottom: 1px solid #23232e; gap: 0; padding: 0 4px; }
 body.modern .win-tab {
   background: transparent; border: none; border-bottom: 2px solid transparent;
-  color: #55556a; font-size: 11px; padding: 6px 12px; border-radius: 0; margin-bottom: 0;
+  color: #9494b0; font-size: 11px; padding: 6px 12px; border-radius: 0; margin-bottom: 0;
 }
+body.modern .win-tab:hover { color: #d8d8ec; }
 body.modern .win-tab.active { border-bottom: 2px solid #60a5fa; color: #60a5fa; background: transparent; }
 
 /* ── PEER LIST ── */
@@ -1778,6 +1779,221 @@ body.modern .friend-invite-banner {
 }
 body.modern .friend-invite-banner b { color: #4ade80; }
 
+/* ── ENHANCED TEST MENU (S0) ── */
+.test-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.test-stat {
+  background: var(--win-white);
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  padding: 4px 6px;
+  min-width: 0;
+}
+.test-stat-lbl {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.test-stat-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--win-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.test-tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.test-tab-pane.on {
+  display: flex;
+}
+.test-progress {
+  font-size: 12px;
+  color: var(--win-blue);
+  min-height: 16px;
+}
+.turn-row-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 4px;
+  border: 1px solid transparent;
+}
+.turn-row-wrap.selected {
+  background: rgba(0, 0, 128, .08);
+  border-color: var(--win-blue);
+}
+.turn-row-main {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.turn-row-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: #666;
+  padding-left: 2px;
+}
+.turn-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 4px;
+  border: 1px solid var(--win-dark);
+  background: var(--win-face);
+  color: var(--win-black);
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+.turn-tag.relay { color: var(--win-green); border-color: var(--win-green); }
+.turn-tag.srflx { color: var(--win-blue); border-color: var(--win-blue); }
+.turn-tag.warn  { color: var(--y); border-color: var(--y); }
+.turn-tag.fail  { color: var(--win-red); border-color: var(--win-red); }
+.turn-mini-btn {
+  padding: 1px 5px;
+  font-family: var(--f);
+  font-size: 11px;
+  background: var(--win-face);
+  color: var(--win-black);
+  border-top: 1px solid var(--win-white);
+  border-left: 1px solid var(--win-white);
+  border-right: 1px solid var(--win-dark);
+  border-bottom: 1px solid var(--win-dark);
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1.25;
+}
+.turn-mini-btn:hover:not(:disabled) { background: #d4d0c8; }
+.turn-mini-btn:disabled { opacity: .45; cursor: default; }
+.turn-mini-btn.active { background: var(--win-blue); color: #fff; }
+.turn-ping-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--y);
+  width: 48px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.turn-bar.warn { background: var(--y); }
+.custom-turn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.custom-turn-creds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.diag-err {
+  font-size: 12px;
+  color: var(--win-red);
+  display: none;
+}
+.diag-card {
+  background: var(--win-white);
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.diag-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  border-bottom: 1px dotted #d0d0d0;
+  padding-bottom: 3px;
+}
+.diag-kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+.diag-kv-lbl { color: #555; }
+.diag-kv-val { font-weight: 700; color: var(--win-black); text-align: right; }
+.test-cam-preview {
+  width: 100%;
+  max-height: 180px;
+  background: #000;
+  display: none;
+  object-fit: cover;
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+}
+.win-tab {
+  font-family: var(--f);
+}
+
+/* Modern overrides for enhanced Test Menu */
+body.modern .test-stat {
+  background: #0d0d12;
+  border: 1px solid #23232e;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+body.modern .test-stat-lbl { color: #8c8ca6; font-size: 10px; }
+body.modern .test-stat-val { color: #e2e2ec; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+body.modern .test-progress { color: #60a5fa; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+body.modern .turn-row-wrap { border-radius: 6px; padding: 4px 6px; }
+body.modern .turn-row-wrap.selected { background: rgba(74, 222, 128, .08); border-color: rgba(74, 222, 128, .5); }
+.turn-row-main .turn-name { flex: 1.6; min-width: 120px; }
+.turn-row-main .turn-bar-wrap { flex: 0.75; min-width: 44px; }
+body.modern .turn-name { color: #d4d4e6; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+body.modern .turn-row-sub { color: #9494b0; font-size: 10px; font-family: 'JetBrains Mono', monospace; }
+body.modern #s0 .btn:disabled { opacity: .72; color: #94a3b8; }
+body.modern .turn-tag {
+  background: #171720;
+  border-color: #2e2e3d;
+  color: #c8c8dc;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+}
+body.modern .turn-tag.relay { color: #4ade80; border-color: rgba(74,222,128,.45); }
+body.modern .turn-tag.srflx { color: #60a5fa; border-color: rgba(96,165,250,.45); }
+body.modern .turn-tag.warn  { color: #fbbf24; border-color: rgba(251,191,36,.45); }
+body.modern .turn-tag.fail  { color: #f87171; border-color: rgba(248,113,113,.45); }
+body.modern .turn-mini-btn {
+  background: #171720;
+  color: #c8c8dc;
+  border: 1px solid #2e2e3d;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+}
+body.modern .turn-mini-btn:hover:not(:disabled) { border-color: #60a5fa; color: #fff; background: #1e1e2c; }
+body.modern .turn-mini-btn.active { background: rgba(74,222,128,.18); border-color: #4ade80; color: #4ade80; }
+body.modern .turn-ping-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+body.modern .turn-bar.warn { background: #fbbf24; }
+body.modern .diag-err { color: #f87171; font-size: 11px; }
+body.modern .diag-card {
+  background: #0d0d12;
+  border: 1px solid #23232e;
+  border-radius: 8px;
+  padding: 10px;
+}
+body.modern .diag-kv-row { border-bottom-color: #1f1f2b; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+body.modern .diag-kv-lbl { color: #8c8ca6; }
+body.modern .diag-kv-val { color: #e2e2ec; }
+body.modern .test-cam-preview { border: 1px solid #23232e; border-radius: 6px; }
+
 </style>
 </head>
 <body>
@@ -1803,28 +2019,128 @@ body.modern .friend-invite-banner b { color: #4ade80; }
 <!-- Main card (setup screens) -->
 <div class="card" id="mainCard">
 
-  <!-- S0: Server test -->
+  <!-- S0: Server & Diagnostics Test Menu -->
   <div class="scr" id="s0">
-    <div class="back" onclick="scr('s1')"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M11 3L4 8l7 5z"/></svg> Back</div>
-    <h2>Server &amp; Resource Test</h2>
-    <p>Tests relay servers and picks the fastest one automatically.</p>
+    <button type="button" class="back" onclick="scr('s1')"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M11 3L4 8l7 5z"/></svg> Back</button>
+    <h2>Test &amp; Diagnostics Menu</h2>
+    <p>Ping all TURN relays (3-probe RTT, jitter &amp; loss), verify WebRTC loopback, and test audio/camera.</p>
 
-    <div class="section-header"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M9 1L4 9h5l-2 6 7-9H9z"/></svg> MAIN SERVER</div>
-    <div class="turn-panel" id="panelMain"><div class="turn-panel-hint">Press Test to start</div></div>
+    <div class="test-summary" id="testSummary">
+      <div class="test-stat">
+        <div class="test-stat-lbl">TURN Relays</div>
+        <div class="test-stat-val" id="sumTurn">--</div>
+      </div>
+      <div class="test-stat">
+        <div class="test-stat-lbl">STUN Servers</div>
+        <div class="test-stat-val" id="sumStun">--</div>
+      </div>
+      <div class="test-stat">
+        <div class="test-stat-lbl">Active TURN</div>
+        <div class="test-stat-val" id="sumBest">--</div>
+      </div>
+      <div class="test-stat">
+        <div class="test-stat-lbl">NAT / Public IP</div>
+        <div class="test-stat-val" id="sumNat">Pending</div>
+      </div>
+    </div>
 
-    <div class="section-header"><svg width="12" height="12"></svg> GOOGLE STUN</div>
-    <div class="turn-panel" id="panelStun"><div class="turn-panel-hint">Press Test to start</div></div>
+    <div class="win-tabs" role="tablist" aria-label="Diagnostics sections">
+      <button type="button" class="win-tab active" id="ttab-turn" role="tab" aria-selected="true" onclick="switchTestTab('turn')">TURN &amp; STUN</button>
+      <button type="button" class="win-tab" id="ttab-res" role="tab" aria-selected="false" onclick="switchTestTab('res')">Resources &amp; Loopback</button>
+      <button type="button" class="win-tab" id="ttab-sys" role="tab" aria-selected="false" onclick="switchTestTab('sys')">Media &amp; System</button>
+    </div>
 
-    <div class="section-header">OTHER SERVERS</div>
-    <div class="turn-panel" id="panelOther"><div class="turn-panel-hint">Press Test to start</div></div>
+    <!-- Pane 1: TURN & STUN Ping Test -->
+    <div class="test-tab-pane on" id="tpane-turn">
+      <div class="row">
+        <button type="button" class="btn b" id="pingAllTurnBtn" onclick="runTurnPingAll()">Ping All TURN (3x)</button>
+        <button type="button" class="btn" id="testAllBtn" onclick="runTurnTest()">Test All</button>
+        <button type="button" class="btn" style="width:auto;padding:4px 10px" onclick="copyDiagnosticsReport()">Copy Report</button>
+      </div>
+      <div class="test-progress" id="turnTestProgress">Ready — press Ping All TURN or Test All.</div>
 
-    <div class="section-header"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8a3 3 0 004.2.9l2-2a3 3 0 00-4.2-4.2L6.8 3.9"/><path d="M10 8a3 3 0 00-4.2-.9l-2 2a3 3 0 004.2 4.2l1.2-1.2"/></svg> OTHER RESOURCES</div>
-    <div class="turn-panel" id="panelResources"><div class="turn-panel-hint">Press Test to start</div></div>
+      <div class="section-header">CLOUDFLARE TURN (chatp2p.awdsgaga.com)</div>
+      <div class="turn-panel">
+        <div class="turn-row-sub" id="cfTurnStatus" style="margin-bottom:4px">Requesting via /api/turn → chatp2p.awdsgaga.com</div>
+        <div id="panelCloudflare"></div>
+        <div class="row" style="margin-top:4px">
+          <button type="button" class="btn" id="fetchCfTurnBtn" onclick="fetchCloudflareTurn(true, true)">Fetch Cloudflare TURN</button>
+        </div>
+      </div>
 
-    <div id="chosenTurn" style="display:none" class="chosen-turn"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 8l4 5L14 3"/></svg> <span id="chosenTurnName"></span> selected as TURN</div>
-    <div class="row">
-      <button class="btn b" onclick="runTurnTest()"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M9 1L4 9h5l-2 6 7-9H9z"/></svg> Test All</button>
-      <button class="btn g" onclick="scr('s1')"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l7 5-7 5z"/></svg> Use Selected</button>
+      <div class="section-header"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M9 1L4 9h5l-2 6 7-9H9z"/></svg> MAIN TURN SERVERS</div>
+      <div class="turn-panel" id="panelMain"><div class="turn-panel-hint">Press Ping All TURN or Test All to start</div></div>
+
+      <div class="section-header">OTHER TURN / STUN SERVERS</div>
+      <div class="turn-panel" id="panelOther"><div class="turn-panel-hint">Press Ping All TURN or Test All to start</div></div>
+
+      <div class="section-header">GOOGLE STUN</div>
+      <div class="turn-panel" id="panelStun"><div class="turn-panel-hint">Press Test All to probe STUN servers</div></div>
+
+      <div class="section-header">CUSTOM TURN / STUN</div>
+      <div class="turn-panel">
+        <div id="panelCustom"></div>
+        <div class="custom-turn-form">
+          <input class="ninp" id="customIceUrl" placeholder="turn:host:3478?transport=tcp or stun:host:19302" autocomplete="off" spellcheck="false" aria-label="Custom TURN or STUN URL"/>
+          <div class="custom-turn-creds">
+            <input class="ninp" id="customIceUser" placeholder="Username (optional)" autocomplete="off" spellcheck="false" aria-label="Custom TURN username"/>
+            <input class="ninp" id="customIceCred" placeholder="Credential (optional)" autocomplete="off" spellcheck="false" aria-label="Custom TURN credential"/>
+          </div>
+          <div class="diag-err" id="customIceErr"></div>
+          <button type="button" class="btn" id="addCustomIceBtn" onclick="addAndPingCustomServer()">Add &amp; Ping Server</button>
+        </div>
+      </div>
+
+      <div id="chosenTurn" style="display:none" class="chosen-turn"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 8l4 5L14 3"/></svg> <span id="chosenTurnName"></span> selected as active relay</div>
+      <div class="row">
+        <button type="button" class="btn g" onclick="scr('s1')"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l7 5-7 5z"/></svg> Use Selected</button>
+      </div>
+    </div>
+
+    <!-- Pane 2: Resources & WebRTC Loopback -->
+    <div class="test-tab-pane" id="tpane-res">
+      <div class="section-header"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8a3 3 0 004.2.9l2-2a3 3 0 00-4.2-4.2L6.8 3.9"/><path d="M10 8a3 3 0 00-4.2-.9l-2 2a3 3 0 004.2 4.2l1.2-1.2"/></svg> RESOURCES &amp; SIGNALING</div>
+      <div class="turn-panel" id="panelResources"><div class="turn-panel-hint">Press Test Resources to check endpoints</div></div>
+      <button type="button" class="btn b" id="testResBtn" onclick="runResourcesTest()">Test Resources</button>
+
+      <div class="section-header">WEBRTC DATACHANNEL LOOPBACK</div>
+      <div class="diag-card" id="loopbackCard">
+        <div class="diag-kv-row"><span class="diag-kv-lbl">Status</span><span class="diag-kv-val" id="lbStatus">Not tested</span></div>
+        <div class="diag-kv-row"><span class="diag-kv-lbl">Loopback RTT (5x)</span><span class="diag-kv-val" id="lbRtt">--</span></div>
+        <div class="diag-kv-row"><span class="diag-kv-lbl">Candidate Pair</span><span class="diag-kv-val" id="lbPair">--</span></div>
+      </div>
+      <button type="button" class="btn g" id="loopbackBtn" onclick="runWebRTCLoopbackTest()">Run WebRTC Loopback</button>
+    </div>
+
+    <!-- Pane 3: Media & System -->
+    <div class="test-tab-pane" id="tpane-sys">
+      <div class="section-header">SPEAKER &amp; RINGTONE TEST</div>
+      <div class="diag-card">
+        <div class="diag-kv-row"><span class="diag-kv-lbl">Audio Output</span><span class="diag-kv-val" id="spkStatus">Idle</span></div>
+        <div class="row">
+          <button type="button" class="btn b" id="testToneBtn" onclick="playTestTone()">Play Test Chime</button>
+          <button type="button" class="btn" id="testRingBtn" onclick="toggleTestRingtone()">Test Ringtone</button>
+        </div>
+      </div>
+
+      <div class="section-header">MICROPHONE &amp; CAMERA</div>
+      <div class="diag-card">
+        <div class="diag-kv-row"><span class="diag-kv-lbl">Camera</span><span class="diag-kv-val" id="testCamStatus">Idle</span></div>
+        <video id="testCamVideo" class="test-cam-preview" autoplay playsinline muted></video>
+        <div class="row">
+          <button type="button" class="btn b" id="testCamBtn" onclick="toggleTestCamera()">Start Camera Test</button>
+          <button type="button" class="btn" onclick="openMicTest()">Open Mic Test</button>
+        </div>
+      </div>
+
+      <div class="section-header">ENVIRONMENT &amp; CAPABILITIES</div>
+      <div class="diag-card" id="envCapCard">
+        <div class="diag-kv-row"><span class="diag-kv-lbl">WebRTC API</span><span class="diag-kv-val" id="capWebrtc">--</span></div>
+        <div class="diag-kv-row"><span class="diag-kv-lbl">MediaDevices</span><span class="diag-kv-val" id="capMedia">--</span></div>
+        <div class="diag-kv-row"><span class="diag-kv-lbl">Secure Context</span><span class="diag-kv-val" id="capSecure">--</span></div>
+        <div class="diag-kv-row"><span class="diag-kv-lbl">Browser Network</span><span class="diag-kv-val" id="capOnline">--</span></div>
+        <div class="diag-kv-row"><span class="diag-kv-lbl">NAT Analysis</span><span class="diag-kv-val" id="capNat">Run STUN/All test</span></div>
+      </div>
     </div>
   </div>
 
@@ -1858,7 +2174,7 @@ body.modern .friend-invite-banner b { color: #4ade80; }
       </div>
     </div>
     <div class="row">
-      <button class="btn sm btn-sm-sub" id="turnStatusBtn" onclick="scr('s0')"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 5.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zm0-4.5l-1 2.5A5 5 0 004.5 5L2 4 1 6l2 1.5A5 5 0 003 9.5l-2 1 1 2 2.5-1A5 5 0 006.5 13l1 2h3l1-2A5 5 0 0013.5 11.5l2.5 1 1-2-2-1A5 5 0 0015 7.5L17 6l-1-2-2.5 1A5 5 0 0011.5 3.5L10.5 1z"/></svg> Testing servers...</button>
+      <button class="btn sm btn-sm-sub" id="turnStatusBtn" onclick="openTestMenu()"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 5.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zm0-4.5l-1 2.5A5 5 0 004.5 5L2 4 1 6l2 1.5A5 5 0 003 9.5l-2 1 1 2 2.5-1A5 5 0 006.5 13l1 2h3l1-2A5 5 0 0013.5 11.5l2.5 1 1-2-2-1A5 5 0 0015 7.5L17 6l-1-2-2.5 1A5 5 0 0011.5 3.5L10.5 1z"/></svg> Testing servers...</button>
       <button class="btn sm btn-sm-sub" onclick="openMicTest()"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 16 16"><rect x="5" y="1" width="6" height="8" rx="3" fill="currentColor"/><path d="M3 8a5 5 0 0010 0" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="8" y1="13" x2="8" y2="15" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="15" x2="10" y2="15" stroke="currentColor" stroke-width="1.5"/></svg> Test Mic</button>
     </div>
   </div>
@@ -2096,6 +2412,7 @@ body.modern .friend-invite-banner b { color: #4ade80; }
   <video id="pipVideo" autoplay playsinline muted></video>
 </div>
 
+<script src="/js/turn-diagnostics.js"></script>
 <script>
 'use strict';
 const SVG_PHONE_SMALL='<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\" viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M3.6 1l2.4 3-1.5 1.5c.6 1.4 1.6 2.8 3 4.2 1.4 1.4 2.8 2.4 4.2 3L13.2 11l3 2.4-1.8 1.8C11 14.8 1.2 5 1.8-.4z\"/></svg>';
@@ -2158,11 +2475,21 @@ const ALL_TURNS = [
 
 // Other resources
 const OTHER_RESOURCES = [
-  {label:'Ringtone (GitHub Pages)', url:'https://good-player.github.io/chatp2p/ringtone.mp3',
+  {label:'Cloudflare TURN (chatp2p.awdsgaga.com)', url:'/api/turn',
    check: async()=>{
-     // Range request: only fetch first byte, avoids downloading whole file
-     const r=await fetch('https://good-player.github.io/chatp2p/ringtone.mp3',
-       {headers:{'Range':'bytes=0-0'}});
+     const r=await fetch('/api/turn', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ttl:43200})});
+     if(!r.ok) return false;
+     const d=await r.json().catch(()=>null);
+     return !!(d && d.ok && Array.isArray(d.iceServers) && d.iceServers.length>0);
+   }},
+  {label:'Local App Server (/)', url:location.origin + '/',
+   check: async()=>{
+     const r=await fetch('./index.html', {method:'HEAD', cache:'no-store'});
+     return r.ok;
+   }},
+  {label:'Local Ringtone (/ringtone.mp3)', url:'./ringtone.mp3',
+   check: async()=>{
+     const r=await fetch('./ringtone.mp3', {headers:{'Range':'bytes=0-0'}, cache:'no-store'});
      return r.ok||r.status===206;
    }},
   {label:'ntfy.sh Signaling', url:'https://ntfy.sh',
@@ -2170,6 +2497,12 @@ const OTHER_RESOURCES = [
      // GET on a known-good ntfy endpoint — HEAD not allowed by ntfy CORS
      const r=await fetch('https://ntfy.sh/direct-pingtest/json?poll=1&since=all');
      return r.ok;
+   }},
+  {label:'Ringtone (GitHub Pages)', url:'https://good-player.github.io/chatp2p/ringtone.mp3',
+   check: async()=>{
+     const r=await fetch('https://good-player.github.io/chatp2p/ringtone.mp3',
+       {headers:{'Range':'bytes=0-0'}});
+     return r.ok||r.status===206;
    }},
 ];
 
@@ -2230,7 +2563,7 @@ function renderMD(raw) {
 }
 
 // ── RINGTONE (MP3) ────────────────────────────────────────────────────────
-const RING_URL = 'https://good-player.github.io/chatp2p/ringtone.mp3';
+const RING_URL = './ringtone.mp3';
 let ringAudio = null;
 function playRing() {
   stopRing();
@@ -3120,161 +3453,939 @@ function micTestStop(){
   if(bands)Array.from(bands.children).forEach(b=>{b.style.height='2px';b.style.opacity='1';});
 }
 
-// ── AUTO TURN SELECT ───────────────────────────────────────────────────────
-async function autoSelectTurn() {
-  const btn = g('turnStatusBtn');
-  if (btn) { btn.textContent = 'Testing servers...'; btn.disabled = true; }
-  const results = await Promise.all(ALL_TURNS.map(async srv => {
-    const start = performance.now();
-    try { const ok = await testOneTurn(srv, 3000); return {srv, ms: ok ? Math.round(performance.now()-start) : Infinity, ok}; }
-    catch(e) { return {srv, ms:Infinity, ok:false}; }
-  }));
-  const turns = results.filter(r=>r.ok&&r.srv.username).sort((a,b)=>a.ms-b.ms);
-  const stuns = results.filter(r=>r.ok&&!r.srv.username).sort((a,b)=>a.ms-b.ms);
-  const expressTurn = turns.find(r=>r.srv.label==='ExpressTurn'&&r.ok);
-  const bestTurn = expressTurn || (turns.length>0?turns[0]:null);
-  // Best STUN: prefer fastest Google STUN
-  const bestStun = stuns.find(r=>r.srv.group==='stun') || stuns[0];
-  if (bestTurn||bestStun) {
-    const newIce=[];
-    if (bestStun) newIce.push({urls:bestStun.srv.urls});
-    if (bestTurn) newIce.push({urls:bestTurn.srv.urls,username:bestTurn.srv.username,credential:bestTurn.srv.credential});
-    ICE=newIce; turnAutoSelected=true;
-    const best=bestTurn||bestStun;
-    if (btn){btn.textContent=`TURN: ${best.srv.label} (${best.ms}ms)`;btn.disabled=false;btn.style.color='var(--g)';btn.style.borderColor='var(--g)';}
-    if (g('chosenTurnName')){g('chosenTurnName').textContent=best.srv.label;g('chosenTurn').style.display='flex';}
-  } else {
-    if (btn){btn.textContent='No TURN found - check manually';btn.disabled=false;btn.style.color='var(--r)';}
+// ── TURN / STUN PING TEST & DIAGNOSTICS ────────────────────────────────────
+const TD = window.TurnDiagnostics;
+const serverStatsCache = new Map(); // serverKey -> { srv, stats, srflx }
+const resourceStatsCache = new Map(); // label -> { ok, ms, error }
+let cloudflareServers = [];
+let cloudflareGatewayStatus = 'Not requested yet (via chatp2p.awdsgaga.com)';
+let customServers = [];
+let activeSelectedTurnKey = null;
+let activeSelectedStunKey = null;
+let lastNatInfo = null;
+let testRunSeq = 0;
+let testCamStream = null;
+let testRingAudio = null;
+let testToneCtx = null;
+
+function serverKey(srv) {
+  return `${srv.label}::${srv.urls}`;
+}
+
+function getAllServers() {
+  return [...cloudflareServers, ...ALL_TURNS, ...customServers];
+}
+
+async function fetchCloudflareTurn(forceRefresh = false, autoPing = false) {
+  const btn = g('fetchCfTurnBtn');
+  const statusEl = g('cfTurnStatus');
+  if (btn) { btn.disabled = true; btn.textContent = 'Requesting Cloudflare TURN…'; }
+  cloudflareGatewayStatus = 'Requesting via /api/turn → chatp2p.awdsgaga.com…';
+  if (statusEl) { statusEl.textContent = cloudflareGatewayStatus; statusEl.style.color = 'var(--y)'; }
+
+  try {
+    const res = await fetch('/api/turn', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh: !!forceRefresh, ttl: 43200 }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data && data.ok && Array.isArray(data.flatEntries) && data.flatEntries.length > 0) {
+      cloudflareServers = data.flatEntries.map((entry) => ({
+        group: 'cloudflare',
+        label: entry.label,
+        urls: entry.urls,
+        ...(entry.username ? { username: entry.username } : {}),
+        ...(entry.credential ? { credential: entry.credential } : {}),
+      }));
+      cloudflareGatewayStatus = `Connected via ${data.provider} (${cloudflareServers.length} ICE entries${data.cached ? ', cached' : ''})`;
+      if (statusEl) { statusEl.textContent = cloudflareGatewayStatus; statusEl.style.color = 'var(--g)'; }
+      ensureTestMenuRows();
+      if (autoPing) {
+        const tested = [];
+        for (const srv of cloudflareServers) {
+          markRowTesting(srv, 'Pinging 1/3…');
+          const rec = await pingServerMulti(srv, 3, 3000, (step, total) => {
+            markRowTesting(srv, `Ping ${step}/${total}…`);
+          });
+          renderServerStatsOnRow(srv, rec.stats);
+          tested.push(rec);
+        }
+        const picked = TD.selectBestIceServers(tested);
+        if (picked.bestTurn || picked.bestStun) {
+          applySelectedIceServers(picked.bestTurn, picked.bestStun, true);
+        }
+        updateTestSummaryUI();
+      }
+      return true;
+    }
+
+    const errMsg = (data && data.error) ? data.error : `HTTP ${res.status}`;
+    cloudflareGatewayStatus = `${errMsg} — using fallback relays`;
+    if (statusEl) { statusEl.textContent = cloudflareGatewayStatus; statusEl.style.color = 'var(--r)'; }
+    if (forceRefresh) toast('Cloudflare TURN unavailable: ' + errMsg, 'e');
+    return false;
+  } catch (_) {
+    cloudflareGatewayStatus = 'Backend /api/turn unreachable — using fallback relays';
+    if (statusEl) { statusEl.textContent = cloudflareGatewayStatus; statusEl.style.color = 'var(--r)'; }
+    if (forceRefresh) toast('Could not reach /api/turn', 'e');
+    return false;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Fetch Cloudflare TURN'; }
+  }
+}
+
+function safeDomId(prefix, key) {
+  return prefix + '-' + key.replace(/[^a-z0-9]/gi, '_');
+}
+
+function switchTestTab(tab) {
+  ['turn', 'res', 'sys'].forEach((id) => {
+    const btn = g('ttab-' + id);
+    const pane = g('tpane-' + id);
+    const isOn = id === tab;
+    if (btn) {
+      btn.classList.toggle('active', isOn);
+      btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+    }
+    if (pane) pane.classList.toggle('on', isOn);
+  });
+  if (tab === 'sys') updateEnvCapabilities();
+}
+
+function openTestMenu() {
+  ensureTestMenuRows();
+  updateTestSummaryUI();
+  updateEnvCapabilities();
+  scr('s0');
+}
+
+function stopTestMedia() {
+  if (testCamStream) {
+    testCamStream.getTracks().forEach((t) => t.stop());
+    testCamStream = null;
+  }
+  const vid = g('testCamVideo');
+  if (vid) { vid.pause(); vid.srcObject = null; vid.style.display = 'none'; }
+  const camBtn = g('testCamBtn');
+  if (camBtn) camBtn.textContent = 'Start Camera Test';
+  const camSt = g('testCamStatus');
+  if (camSt) camSt.textContent = 'Idle';
+
+  if (testRingAudio) {
+    testRingAudio.pause();
+    testRingAudio.currentTime = 0;
+    testRingAudio = null;
+  }
+  const ringBtn = g('testRingBtn');
+  if (ringBtn) ringBtn.textContent = 'Test Ringtone';
+  const spkSt = g('spkStatus');
+  if (spkSt) spkSt.textContent = 'Idle';
+  if (testToneCtx) {
+    try { testToneCtx.close(); } catch (_) {}
+    testToneCtx = null;
   }
 }
 
 function makeServerRow(srv) {
-  const row = document.createElement('div');
-  row.className = 'turn-row';
-  const safeId = 'ts-' + srv.label.replace(/[^a-z0-9]/gi,'_');
-  row.innerHTML = `
-    <div class="turn-name" title="${srv.urls}">${srv.label}</div>
-    <div class="turn-bar-wrap"><div class="turn-bar testing" id="tb-${safeId}"></div></div>
-    <div id="tp-${safeId}" style="font-size:10px;color:var(--y);width:54px;text-align:right">…</div>`;
-  return {row, safeId};
+  const key = serverKey(srv);
+  const safeId = safeDomId('ts', key);
+  const parsed = TD.parseIceUrl(srv.urls);
+  const wrap = document.createElement('div');
+  wrap.className = 'turn-row-wrap';
+  wrap.id = 'tw-' + safeId;
+  wrap.dataset.serverKey = key;
+
+  const isSelected = key === activeSelectedTurnKey || key === activeSelectedStunKey;
+  if (isSelected) wrap.classList.add('selected');
+
+  const top = document.createElement('div');
+  top.className = 'turn-row-main';
+
+  const nameEl = document.createElement('div');
+  nameEl.className = 'turn-name';
+  nameEl.title = srv.urls;
+  nameEl.textContent = srv.label;
+
+  const protoTag = document.createElement('span');
+  protoTag.className = 'turn-tag';
+  protoTag.textContent = parsed.isStun ? 'STUN' : parsed.transport;
+
+  const modeTag = document.createElement('span');
+  modeTag.className = 'turn-tag';
+  modeTag.id = 'tm-' + safeId;
+  modeTag.textContent = 'IDLE';
+
+  const barWrap = document.createElement('div');
+  barWrap.className = 'turn-bar-wrap';
+  const bar = document.createElement('div');
+  bar.className = 'turn-bar';
+  bar.id = 'tb-' + safeId;
+  barWrap.appendChild(bar);
+
+  const pingVal = document.createElement('div');
+  pingVal.className = 'turn-ping-val';
+  pingVal.id = 'tp-' + safeId;
+  pingVal.textContent = '--';
+
+  const pingBtn = document.createElement('button');
+  pingBtn.type = 'button';
+  pingBtn.className = 'turn-mini-btn';
+  pingBtn.id = 'tpb-' + safeId;
+  pingBtn.textContent = 'Ping';
+  pingBtn.setAttribute('aria-label', 'Ping ' + srv.label);
+  pingBtn.onclick = () => pingSingleServer(srv, 3);
+
+  const useBtn = document.createElement('button');
+  useBtn.type = 'button';
+  useBtn.className = 'turn-mini-btn' + (isSelected ? ' active' : '');
+  useBtn.id = 'tub-' + safeId;
+  useBtn.textContent = isSelected ? 'Active' : 'Use';
+  useBtn.setAttribute('aria-label', 'Use ' + srv.label);
+  useBtn.onclick = () => selectManualServer(srv);
+
+  top.append(nameEl, protoTag, modeTag, barWrap, pingVal, pingBtn, useBtn);
+
+  const sub = document.createElement('div');
+  sub.className = 'turn-row-sub';
+  sub.id = 'td-' + safeId;
+  sub.textContent = srv.urls;
+
+  wrap.append(top, sub);
+  return { row: wrap, safeId, key };
 }
 
-async function runTurnTest() {
-  // Clear all panels
-  ['panelMain','panelStun','panelOther','panelResources'].forEach(id=>{
-    const p=g(id); if(p) p.innerHTML='';
-  });
+function renderServerStatsOnRow(srv, stats) {
+  const key = serverKey(srv);
+  const safeId = safeDomId('ts', key);
+  const bar = g('tb-' + safeId);
+  const ping = g('tp-' + safeId);
+  const modeTag = g('tm-' + safeId);
+  const detail = g('td-' + safeId);
 
-  // Build rows per group
-  const rowMap = new Map();
-  for (const srv of ALL_TURNS) {
-    const panelId = srv.group==='main'?'panelMain':srv.group==='stun'?'panelStun':'panelOther';
-    const panel = g(panelId);
+  if (!stats) return;
+  if (bar) {
+    bar.className = 'turn-bar ' + (stats.ok ? (stats.tier === 'good' ? 'ok' : 'warn') : (stats.mode === 'srflx-only' ? 'warn' : 'fail'));
+    bar.style.width = stats.barWidth + '%';
+  }
+  if (ping) {
+    if (stats.ok) {
+      ping.textContent = stats.avgMs + 'ms';
+      ping.style.color = stats.tier === 'good' ? 'var(--g)' : stats.tier === 'warn' ? 'var(--y)' : 'var(--r)';
+    } else if (stats.mode === 'srflx-only') {
+      ping.textContent = 'stun';
+      ping.style.color = 'var(--y)';
+    } else {
+      ping.textContent = 'fail';
+      ping.style.color = 'var(--r)';
+    }
+  }
+  if (modeTag) {
+    if (stats.mode === 'relay') {
+      modeTag.className = 'turn-tag relay';
+      modeTag.textContent = 'RELAY';
+    } else if (stats.mode === 'srflx') {
+      modeTag.className = 'turn-tag srflx';
+      modeTag.textContent = 'STUN';
+    } else if (stats.mode === 'srflx-only') {
+      modeTag.className = 'turn-tag warn';
+      modeTag.textContent = 'NO RELAY';
+    } else {
+      modeTag.className = 'turn-tag fail';
+      modeTag.textContent = 'FAIL';
+    }
+  }
+  if (detail) {
+    detail.textContent = TD.formatPingDetail(stats);
+  }
+}
+
+function markRowTesting(srv, statusText) {
+  const safeId = safeDomId('ts', serverKey(srv));
+  const bar = g('tb-' + safeId);
+  const ping = g('tp-' + safeId);
+  const modeTag = g('tm-' + safeId);
+  const detail = g('td-' + safeId);
+  if (bar) { bar.className = 'turn-bar testing'; bar.style.width = '60%'; }
+  if (ping) { ping.textContent = '…'; ping.style.color = 'var(--y)'; }
+  if (modeTag) { modeTag.className = 'turn-tag'; modeTag.textContent = 'PING'; }
+  if (detail && statusText) detail.textContent = statusText;
+}
+
+function ensureTestMenuRows() {
+  const panels = {
+    cloudflare: g('panelCloudflare'),
+    main: g('panelMain'),
+    other: g('panelOther'),
+    stun: g('panelStun'),
+    custom: g('panelCustom'),
+  };
+  Object.values(panels).forEach((p) => { if (p) p.innerHTML = ''; });
+
+  const cfSt = g('cfTurnStatus');
+  if (cfSt) cfSt.textContent = cloudflareGatewayStatus;
+
+  for (const srv of getAllServers()) {
+    const groupKey = srv.group === 'cloudflare'
+      ? 'cloudflare'
+      : srv.group === 'main'
+        ? 'main'
+        : srv.group === 'stun'
+          ? 'stun'
+          : srv.group === 'custom'
+            ? 'custom'
+            : 'other';
+    const panel = panels[groupKey];
     if (!panel) continue;
-    const {row, safeId} = makeServerRow(srv);
+    const { row, key } = makeServerRow(srv);
     panel.appendChild(row);
-    rowMap.set(srv.label, safeId);
-  }
-
-  // Build resource rows
-  const resPanel = g('panelResources');
-  if (resPanel) {
-    for (const res of OTHER_RESOURCES) {
-      const row = document.createElement('div');
-      row.className = 'turn-row';
-      const safeId = 'rs-' + res.label.replace(/[^a-z0-9]/gi,'_');
-      row.innerHTML = `
-        <div class="turn-name" title="${res.url}">${res.label}</div>
-        <div class="turn-bar-wrap"><div class="turn-bar testing" id="tb-${safeId}"></div></div>
-        <div id="tp-${safeId}" style="font-size:10px;color:var(--y);width:54px;text-align:right">…</div>`;
-      resPanel.appendChild(row);
+    const cached = serverStatsCache.get(key);
+    if (cached && cached.stats) {
+      renderServerStatsOnRow(srv, cached.stats);
     }
   }
 
-  // Test servers in parallel
-  const serverTests = ALL_TURNS.map(async srv => {
-    const safeId = rowMap.get(srv.label);
-    const bar = g('tb-'+safeId), ping = g('tp-'+safeId);
-    const start = performance.now();
-    try {
-      const ok = await testOneTurn(srv);
-      const ms = Math.round(performance.now()-start);
-      if (ok) {
-        if(bar){bar.className='turn-bar ok';bar.style.width=Math.min(100,Math.max(10,100-ms/20))+'%';}
-        if(ping){ping.textContent=ms+'ms';ping.style.color=ms<300?'var(--g)':ms<600?'var(--y)':'var(--r)';}
-        return {srv,ms,ok:true};
-      } else {
-        if(bar){bar.className='turn-bar fail';bar.style.width='100%';}
-        if(ping){ping.textContent='fail';ping.style.color='var(--r)';}
-        return {srv,ms:Infinity,ok:false};
+  ensureResourceRows();
+}
+
+function ensureResourceRows() {
+  const resPanel = g('panelResources');
+  if (!resPanel) return;
+  resPanel.innerHTML = '';
+  for (const res of OTHER_RESOURCES) {
+    const safeId = safeDomId('rs', res.label);
+    const wrap = document.createElement('div');
+    wrap.className = 'turn-row-wrap';
+    wrap.innerHTML = `
+      <div class="turn-row-main">
+        <div class="turn-name" title="${esc(res.url)}">${esc(res.label)}</div>
+        <div class="turn-bar-wrap"><div class="turn-bar" id="tb-${safeId}"></div></div>
+        <div class="turn-ping-val" id="tp-${safeId}">--</div>
+      </div>`;
+    resPanel.appendChild(wrap);
+    const cached = resourceStatsCache.get(res.label);
+    if (cached) {
+      const bar = g('tb-' + safeId), ping = g('tp-' + safeId);
+      if (bar) {
+        bar.className = 'turn-bar ' + (cached.ok ? 'ok' : 'fail');
+        bar.style.width = cached.ok ? Math.min(100, Math.max(12, 100 - cached.ms / 15)) + '%' : '100%';
       }
-    } catch(e) {
-      if(bar){bar.className='turn-bar fail';bar.style.width='100%';}
-      if(ping){ping.textContent='err';ping.style.color='var(--r)';}
-      return {srv,ms:Infinity,ok:false};
+      if (ping) {
+        ping.textContent = cached.ok ? cached.ms + 'ms' : 'fail';
+        ping.style.color = cached.ok ? (cached.ms < 300 ? 'var(--g)' : cached.ms < 600 ? 'var(--y)' : 'var(--r)') : 'var(--r)';
+      }
+    }
+  }
+}
+
+function updateSelectionHighlight() {
+  document.querySelectorAll('.turn-row-wrap[data-server-key]').forEach((el) => {
+    const k = el.dataset.serverKey;
+    const active = k === activeSelectedTurnKey || k === activeSelectedStunKey;
+    el.classList.toggle('selected', active);
+    const btn = g('tub-' + safeDomId('ts', k));
+    if (btn) {
+      btn.classList.toggle('active', active);
+      btn.textContent = active ? 'Active' : 'Use';
     }
   });
+}
 
-  // Test resources in parallel
-  const resTests = OTHER_RESOURCES.map(async res => {
-    const safeId = 'rs-'+res.label.replace(/[^a-z0-9]/gi,'_');
-    const bar = g('tb-'+safeId), ping = g('tp-'+safeId);
+function applySelectedIceServers(bestTurnItem, bestStunItem, announce) {
+  const newIce = [];
+  if (bestStunItem) {
+    newIce.push({ urls: bestStunItem.srv.urls });
+    activeSelectedStunKey = serverKey(bestStunItem.srv);
+  }
+  if (bestTurnItem) {
+    const entry = { urls: bestTurnItem.srv.urls };
+    if (bestTurnItem.srv.username) entry.username = bestTurnItem.srv.username;
+    if (bestTurnItem.srv.credential) entry.credential = bestTurnItem.srv.credential;
+    newIce.push(entry);
+    activeSelectedTurnKey = serverKey(bestTurnItem.srv);
+  }
+  if (newIce.length > 0) {
+    ICE = newIce;
+    turnAutoSelected = true;
+    const primary = bestTurnItem || bestStunItem;
+    const msText = Number.isFinite(primary.stats?.avgMs) ? ` (${primary.stats.avgMs}ms)` : '';
+    const btn = g('turnStatusBtn');
+    if (btn) {
+      btn.textContent = `TURN: ${primary.srv.label}${msText}`;
+      btn.disabled = false;
+      btn.style.color = 'var(--g)';
+      btn.style.borderColor = 'var(--g)';
+    }
+    if (g('chosenTurnName')) {
+      g('chosenTurnName').textContent = primary.srv.label + msText;
+      g('chosenTurn').style.display = 'flex';
+    }
+    if (announce) toast(`Selected ${primary.srv.label}${msText}`);
+  }
+  updateSelectionHighlight();
+  updateTestSummaryUI();
+}
+
+function selectManualServer(srv) {
+  const parsed = TD.parseIceUrl(srv.urls);
+  const cached = serverStatsCache.get(serverKey(srv)) || { srv, stats: null };
+  const currentStun = getAllServers()
+    .map((s) => serverStatsCache.get(serverKey(s)) || { srv: s, stats: null })
+    .find((x) => serverKey(x.srv) === activeSelectedStunKey) || { srv: ALL_TURNS.find((s) => s.group === 'stun'), stats: null };
+  const currentTurn = getAllServers()
+    .map((s) => serverStatsCache.get(serverKey(s)) || { srv: s, stats: null })
+    .find((x) => serverKey(x.srv) === activeSelectedTurnKey);
+
+  if (parsed.isTurn) {
+    applySelectedIceServers(cached, currentStun, true);
+  } else {
+    applySelectedIceServers(currentTurn || null, cached, true);
+  }
+}
+
+function updateTestSummaryUI() {
+  const all = getAllServers();
+  const cachedList = all.map((srv) => {
+    const c = serverStatsCache.get(serverKey(srv));
+    return c ? c : { srv, stats: null };
+  });
+  const tested = cachedList.filter((x) => x.stats);
+  const turnTotal = all.filter((s) => TD.parseIceUrl(s.urls).isTurn).length;
+  const stunTotal = all.filter((s) => TD.parseIceUrl(s.urls).isStun).length;
+  const turnOk = tested.filter((x) => TD.parseIceUrl(x.srv.urls).isTurn && x.stats.ok).length;
+  const stunOk = tested.filter((x) => TD.parseIceUrl(x.srv.urls).isStun && x.stats.ok).length;
+
+  const srflxMappings = [];
+  for (const item of tested) {
+    if (item.srflx && item.srflx.ip) srflxMappings.push(item.srflx);
+  }
+  lastNatInfo = TD.classifyNatType(srflxMappings);
+
+  const sumTurn = g('sumTurn');
+  const sumStun = g('sumStun');
+  const sumBest = g('sumBest');
+  const sumNat = g('sumNat');
+  const capNat = g('capNat');
+
+  if (sumTurn) sumTurn.textContent = tested.length ? `${turnOk} / ${turnTotal} OK` : `-- / ${turnTotal}`;
+  if (sumStun) sumStun.textContent = tested.length ? `${stunOk} / ${stunTotal} OK` : `-- / ${stunTotal}`;
+
+  const activeTurnItem = cachedList.find((x) => serverKey(x.srv) === activeSelectedTurnKey);
+  if (activeTurnItem) {
+    const ms = Number.isFinite(activeTurnItem.stats?.avgMs) ? ` (${activeTurnItem.stats.avgMs}ms)` : '';
+    const labelWithMs = activeTurnItem.srv.label + ms;
+    if (sumBest) sumBest.textContent = labelWithMs;
+    if (g('chosenTurnName')) {
+      g('chosenTurnName').textContent = labelWithMs;
+      g('chosenTurn').style.display = 'flex';
+    }
+  } else if (sumBest) {
+    sumBest.textContent = 'None';
+  }
+
+  if (sumNat) {
+    sumNat.textContent = srflxMappings.length ? lastNatInfo.type : (tested.length ? 'No STUN reply' : 'Pending');
+  }
+  if (capNat) {
+    capNat.textContent = srflxMappings.length ? `${lastNatInfo.type} (${lastNatInfo.publicIp})` : lastNatInfo.detail;
+  }
+}
+
+function testOneTurn(srv, timeoutMs = 3500) {
+  return new Promise((resolve) => {
+    let done = false;
+    let sawSrflx = null;
+    const start = performance.now();
+    const parsed = TD.parseIceUrl(srv.urls);
+
+    const iceEntry = srv.username
+      ? { urls: srv.urls, username: srv.username, credential: srv.credential }
+      : { urls: srv.urls };
+
+    let tp;
+    try {
+      tp = new RTCPeerConnection({ iceServers: [iceEntry] });
+    } catch (err) {
+      resolve({ ok: false, ms: Infinity, candidateType: 'none', srflx: null, error: String(err) });
+      return;
+    }
+
+    const fin = (result) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timeout);
+      try { tp.close(); } catch (_) {}
+      resolve(result);
+    };
+
+    const timeout = setTimeout(() => {
+      if (sawSrflx) {
+        fin({ ok: false, ms: sawSrflx.ms, candidateType: 'srflx', srflx: sawSrflx.cand });
+      } else {
+        fin({ ok: false, ms: Infinity, candidateType: 'none', srflx: null });
+      }
+    }, timeoutMs);
+
+    tp.createDataChannel('ping-probe');
+    tp.onicecandidate = (e) => {
+      if (done) return;
+      if (!e.candidate) {
+        if (sawSrflx) {
+          fin({ ok: false, ms: sawSrflx.ms, candidateType: 'srflx', srflx: sawSrflx.cand });
+        } else {
+          fin({ ok: false, ms: Infinity, candidateType: 'none', srflx: null });
+        }
+        return;
+      }
+      const res = TD.classifyCandidateForServer(srv, e.candidate);
+      const elapsed = Math.round(performance.now() - start);
+      if (res.candidate && res.candidate.type === 'srflx' && !sawSrflx) {
+        sawSrflx = { ms: elapsed, cand: { server: srv.label, ip: res.candidate.ip, port: res.candidate.port } };
+      }
+      if (res.accepted) {
+        fin({
+          ok: true,
+          ms: elapsed,
+          candidateType: res.quality,
+          srflx: res.candidate.type === 'srflx'
+            ? { server: srv.label, ip: res.candidate.ip, port: res.candidate.port }
+            : (sawSrflx ? sawSrflx.cand : null),
+        });
+      }
+    };
+
+    tp.createOffer()
+      .then((o) => tp.setLocalDescription(o))
+      .catch((err) => fin({ ok: false, ms: Infinity, candidateType: 'none', srflx: null, error: String(err) }));
+  });
+}
+
+async function pingServerMulti(srv, rounds = 3, timeoutMs = 3200, onProgress) {
+  const samples = [];
+  let srflx = null;
+  for (let i = 0; i < rounds; i++) {
+    if (onProgress) onProgress(i + 1, rounds);
+    const probe = await testOneTurn(srv, timeoutMs);
+    samples.push(probe);
+    if (probe.srflx && !srflx) srflx = probe.srflx;
+    // Fast-fail if first probe timed out completely and rounds > 1? No, run 2nd check only if first wasn't hard-error
+    if (probe.error) break;
+  }
+  const stats = TD.computePingStats(samples);
+  const record = { srv, stats, srflx };
+  serverStatsCache.set(serverKey(srv), record);
+  return record;
+}
+
+async function pingSingleServer(srv, rounds = 3) {
+  ensureTestMenuRows();
+  markRowTesting(srv, `Pinging 1/${rounds}…`);
+  const record = await pingServerMulti(srv, rounds, 3200, (step, total) => {
+    markRowTesting(srv, `Ping ${step}/${total}…`);
+  });
+  renderServerStatsOnRow(srv, record.stats);
+  updateTestSummaryUI();
+  toast(record.stats.ok
+    ? `${srv.label}: avg ${record.stats.avgMs}ms (${record.stats.mode.toUpperCase()})`
+    : `${srv.label}: ${TD.formatPingDetail(record.stats)}`, record.stats.ok ? '' : 'e');
+}
+
+async function runTurnPingAll() {
+  const runId = ++testRunSeq;
+  ensureTestMenuRows();
+  const turnServers = getAllServers().filter((s) => TD.parseIceUrl(s.urls).isTurn);
+  const prog = g('turnTestProgress');
+  const pingBtn = g('pingAllTurnBtn');
+  if (pingBtn) { pingBtn.disabled = true; pingBtn.textContent = 'Pinging TURN…'; }
+  if (prog) prog.textContent = `Running 3-probe ping test across ${turnServers.length} TURN servers…`;
+
+  turnServers.forEach((srv) => markRowTesting(srv, 'Queued (3x ping)…'));
+
+  let finished = 0;
+  // Concurrency pool of 5 so browser doesn't saturate RTCPeerConnection limits
+  const queue = turnServers.slice();
+  const results = [];
+  const worker = async () => {
+    while (queue.length > 0 && runId === testRunSeq) {
+      const srv = queue.shift();
+      const rec = await pingServerMulti(srv, 3, 3000, (step, total) => {
+        if (runId === testRunSeq) markRowTesting(srv, `Ping ${step}/${total}…`);
+      });
+      if (runId !== testRunSeq) return;
+      results.push(rec);
+      finished++;
+      renderServerStatsOnRow(srv, rec.stats);
+      if (prog) prog.textContent = `Pinged ${finished}/${turnServers.length} TURN servers…`;
+      updateTestSummaryUI();
+    }
+  };
+
+  await Promise.all(Array.from({ length: Math.min(5, turnServers.length) }, () => worker()));
+  if (runId !== testRunSeq) return;
+
+  if (pingBtn) { pingBtn.disabled = false; pingBtn.textContent = 'Ping All TURN (3x)'; }
+
+  const allCached = getAllServers()
+    .map((s) => serverStatsCache.get(serverKey(s)))
+    .filter(Boolean);
+  const picked = TD.selectBestIceServers(allCached);
+
+  if (picked.bestTurn || picked.bestStun) {
+    applySelectedIceServers(picked.bestTurn, picked.bestStun, false);
+    const best = picked.bestTurn || picked.bestStun;
+    if (prog) prog.textContent = `Done: ${picked.relayOkCount}/${picked.turnTotalCount} TURN relays reachable · Fastest: ${best.srv.label} (${best.stats.avgMs}ms)`;
+    toast(`TURN Ping done — fastest: ${best.srv.label} (${best.stats.avgMs}ms)`);
+  } else {
+    if (prog) prog.textContent = `Done: 0/${turnServers.length} TURN relays reachable.`;
+    toast('No TURN relays reachable!', 'e');
+  }
+}
+
+// ── AUTO TURN SELECT ───────────────────────────────────────────────────────
+async function autoSelectTurn() {
+  const btn = g('turnStatusBtn');
+  if (btn) { btn.textContent = 'Testing servers...'; btn.disabled = true; }
+  await fetchCloudflareTurn(false, false);
+  const candidates = getAllServers();
+  const results = await Promise.all(candidates.map(async (srv) => {
+    try {
+      const probe = await testOneTurn(srv, 3000);
+      const stats = TD.computePingStats([probe]);
+      const rec = { srv, stats, srflx: probe.srflx };
+      serverStatsCache.set(serverKey(srv), rec);
+      return rec;
+    } catch (_) {
+      const stats = TD.computePingStats([{ ok: false, ms: Infinity, candidateType: 'none' }]);
+      const rec = { srv, stats, srflx: null };
+      serverStatsCache.set(serverKey(srv), rec);
+      return rec;
+    }
+  }));
+
+  const picked = TD.selectBestIceServers(results);
+  if (picked.bestTurn || picked.bestStun) {
+    applySelectedIceServers(picked.bestTurn, picked.bestStun, false);
+  } else {
+    if (btn) { btn.textContent = 'Test Menu (No TURN)'; btn.disabled = false; btn.style.color = 'var(--r)'; }
+    updateTestSummaryUI();
+  }
+}
+
+async function runResourcesTest() {
+  ensureResourceRows();
+  const btn = g('testResBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Testing…'; }
+
+  await Promise.all(OTHER_RESOURCES.map(async (res) => {
+    const safeId = safeDomId('rs', res.label);
+    const bar = g('tb-' + safeId), ping = g('tp-' + safeId);
+    if (bar) { bar.className = 'turn-bar testing'; bar.style.width = '50%'; }
+    if (ping) { ping.textContent = '…'; ping.style.color = 'var(--y)'; }
     const start = performance.now();
     try {
       const ok = await res.check();
-      const ms = Math.round(performance.now()-start);
-      if(bar){bar.className='turn-bar '+(ok?'ok':'fail');bar.style.width=ok?Math.min(100,Math.max(10,100-ms/20))+'%':'100%';}
-      if(ping){ping.textContent=ok?ms+'ms':'fail';ping.style.color=ok?(ms<300?'var(--g)':ms<600?'var(--y)':'var(--r)'):'var(--r)';}
-    } catch(e) {
-      if(bar){bar.className='turn-bar fail';bar.style.width='100%';}
-      if(ping){ping.textContent='err';ping.style.color='var(--r)';}
+      const ms = Math.round(performance.now() - start);
+      resourceStatsCache.set(res.label, { ok, ms });
+      if (bar) { bar.className = 'turn-bar ' + (ok ? 'ok' : 'fail'); bar.style.width = ok ? Math.min(100, Math.max(12, 100 - ms / 15)) + '%' : '100%'; }
+      if (ping) { ping.textContent = ok ? ms + 'ms' : 'fail'; ping.style.color = ok ? (ms < 300 ? 'var(--g)' : ms < 600 ? 'var(--y)' : 'var(--r)') : 'var(--r)'; }
+    } catch (_) {
+      resourceStatsCache.set(res.label, { ok: false, ms: Infinity });
+      if (bar) { bar.className = 'turn-bar fail'; bar.style.width = '100%'; }
+      if (ping) { ping.textContent = 'err'; ping.style.color = 'var(--r)'; }
     }
-  });
+  }));
 
-  const allResults = await Promise.all([...serverTests, ...resTests.map(p=>p.catch(()=>{}))]);
-  const serverResults = allResults.slice(0, ALL_TURNS.length).filter(Boolean);
+  if (btn) { btn.disabled = false; btn.textContent = 'Test Resources'; }
+}
 
-  // Pick best
-  const turns = serverResults.filter(r=>r.ok&&r.srv.username).sort((a,b)=>a.ms-b.ms);
-  const stuns = serverResults.filter(r=>r.ok&&!r.srv.username).sort((a,b)=>a.ms-b.ms);
-  const expressTurn = turns.find(r=>r.srv.label==='ExpressTurn'&&r.ok);
-  const bestTurn = expressTurn || (turns.length>0?turns[0]:null);
-  const bestStun = stuns.find(r=>r.srv.group==='stun')||stuns[0];
+async function runTurnTest() {
+  const runId = ++testRunSeq;
+  ensureTestMenuRows();
+  const allServers = getAllServers();
+  const prog = g('turnTestProgress');
+  const testBtn = g('testAllBtn');
+  if (testBtn) { testBtn.disabled = true; testBtn.textContent = 'Testing…'; }
+  if (prog) prog.textContent = `Testing all ${allServers.length} TURN/STUN servers & resources…`;
 
-  if (bestTurn||bestStun) {
-    const newIce=[];
-    if (bestStun) newIce.push({urls:bestStun.srv.urls});
-    if (bestTurn) newIce.push({urls:bestTurn.srv.urls,username:bestTurn.srv.username,credential:bestTurn.srv.credential});
-    ICE=newIce; turnAutoSelected=true;
-    const best=bestTurn||bestStun;
-    g('chosenTurnName').textContent=best.srv.label; g('chosenTurn').style.display='flex';
-    const btn=g('turnStatusBtn');
-    if(btn){btn.textContent=`TURN: ${best.srv.label} (${best.ms}ms)`;btn.style.color='var(--g)';btn.style.borderColor='var(--g)';}
-    toast(`Best: ${best.srv.label} — ${best.ms}ms`);
+  allServers.forEach((srv) => markRowTesting(srv, 'Probing…'));
+
+  let finished = 0;
+  const queue = allServers.slice();
+  const worker = async () => {
+    while (queue.length > 0 && runId === testRunSeq) {
+      const srv = queue.shift();
+      const isTurn = TD.parseIceUrl(srv.urls).isTurn;
+      const rounds = isTurn ? 2 : 1;
+      const rec = await pingServerMulti(srv, rounds, 3000, (step, total) => {
+        if (runId === testRunSeq) markRowTesting(srv, total > 1 ? `Ping ${step}/${total}…` : 'Probing STUN…');
+      });
+      if (runId !== testRunSeq) return;
+      finished++;
+      renderServerStatsOnRow(srv, rec.stats);
+      if (prog) prog.textContent = `Tested ${finished}/${allServers.length} servers…`;
+      updateTestSummaryUI();
+    }
+  };
+
+  await Promise.all([
+    ...Array.from({ length: Math.min(6, allServers.length) }, () => worker()),
+    runResourcesTest().catch(() => {}),
+  ]);
+  if (runId !== testRunSeq) return;
+
+  if (testBtn) { testBtn.disabled = false; testBtn.textContent = 'Test All'; }
+
+  const allCached = allServers.map((s) => serverStatsCache.get(serverKey(s))).filter(Boolean);
+  const picked = TD.selectBestIceServers(allCached);
+
+  if (picked.bestTurn || picked.bestStun) {
+    applySelectedIceServers(picked.bestTurn, picked.bestStun, false);
+    const best = picked.bestTurn || picked.bestStun;
+    if (prog) prog.textContent = `Done: ${picked.relayOkCount}/${picked.turnTotalCount} TURN · ${picked.stunOkCount}/${picked.stunTotalCount} STUN · Best: ${best.srv.label} (${best.stats.avgMs}ms)`;
+    toast(`Best: ${best.srv.label} — ${best.stats.avgMs}ms`);
   } else {
-    toast('No servers reachable!','e');
-    const btn=g('turnStatusBtn'); if(btn){btn.textContent='No TURN found';btn.style.color='var(--r)';}
+    if (prog) prog.textContent = 'Done: No TURN or STUN servers reachable.';
+    toast('No servers reachable!', 'e');
+    const btn = g('turnStatusBtn');
+    if (btn) { btn.textContent = 'No TURN found'; btn.style.color = 'var(--r)'; }
   }
 }
 
-function testOneTurn(srv,timeoutMs=4000){
-  return new Promise(res=>{
-    let done=false;
-    const fin=v=>{if(!done){done=true;try{tp.close();}catch(e){}res(v);}};
-    const timeout=setTimeout(()=>fin(false),timeoutMs);
-    const iceEntry=srv.username?{urls:srv.urls,username:srv.username,credential:srv.credential}:{urls:srv.urls};
-    const tp=new RTCPeerConnection({iceServers:[iceEntry]});
-    tp.createDataChannel('t');
-    tp.onicecandidate=e=>{
-      if(done)return;
-      if(!e.candidate){clearTimeout(timeout);fin(false);return;}
-      // Only count srflx (STUN) or relay (TURN) — not host (local) candidates
-      // host candidates appear even with no internet so they give false positives
-      const type=e.candidate.type||e.candidate.candidate.match(/typ (\w+)/)?.[1];
-      if(type==='srflx'||type==='relay'){clearTimeout(timeout);fin(true);}
+async function addAndPingCustomServer() {
+  const urlEl = g('customIceUrl');
+  const userEl = g('customIceUser');
+  const credEl = g('customIceCred');
+  const errEl = g('customIceErr');
+  const url = (urlEl?.value || '').trim();
+  const parsed = TD.parseIceUrl(url);
+
+  if (!parsed.valid) {
+    if (errEl) {
+      errEl.textContent = 'Enter a valid stun:, stuns:, turn:, or turns: URL (e.g. turn:example.com:3478?transport=tcp)';
+      errEl.style.display = 'block';
+    }
+    return;
+  }
+  if (errEl) errEl.style.display = 'none';
+
+  const srv = {
+    group: 'custom',
+    label: `Custom ${parsed.host}${parsed.port ? ':' + parsed.port : ''}`,
+    urls: parsed.url,
+  };
+  const u = (userEl?.value || '').trim();
+  const c = (credEl?.value || '').trim();
+  if (u) srv.username = u;
+  if (c) srv.credential = c;
+
+  customServers.push(srv);
+  if (urlEl) urlEl.value = '';
+  if (userEl) userEl.value = '';
+  if (credEl) credEl.value = '';
+
+  await pingSingleServer(srv, 3);
+}
+
+async function runWebRTCLoopbackTest() {
+  const btn = g('loopbackBtn');
+  const st = g('lbStatus');
+  const rttEl = g('lbRtt');
+  const pairEl = g('lbPair');
+  if (btn) { btn.disabled = true; btn.textContent = 'Testing loopback…'; }
+  if (st) { st.textContent = 'Connecting peers…'; st.style.color = 'var(--y)'; }
+  if (rttEl) rttEl.textContent = '…';
+  if (pairEl) pairEl.textContent = '…';
+
+  let pcA = null, pcB = null;
+  try {
+    pcA = new RTCPeerConnection({ iceServers: [] });
+    pcB = new RTCPeerConnection({ iceServers: [] });
+    pcA.onicecandidate = (e) => { if (e.candidate) pcB.addIceCandidate(e.candidate).catch(() => {}); };
+    pcB.onicecandidate = (e) => { if (e.candidate) pcA.addIceCandidate(e.candidate).catch(() => {}); };
+
+    const dcA = pcA.createDataChannel('loopback-ping');
+    pcB.ondatachannel = (ev) => {
+      const dcB = ev.channel;
+      dcB.onmessage = (m) => dcB.send(m.data);
     };
-    tp.createOffer().then(o=>tp.setLocalDescription(o)).catch(()=>fin(false));
-  });
+
+    const offer = await pcA.createOffer();
+    await pcA.setLocalDescription(offer);
+    await pcB.setRemoteDescription(offer);
+    const answer = await pcB.createAnswer();
+    await pcB.setLocalDescription(answer);
+    await pcA.setRemoteDescription(answer);
+
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('DataChannel open timeout')), 4000);
+      dcA.onopen = () => { clearTimeout(t); resolve(); };
+      dcA.onerror = () => { clearTimeout(t); reject(new Error('DataChannel error')); };
+    });
+
+    const samples = [];
+    for (let i = 0; i < 5; i++) {
+      const t0 = performance.now();
+      const ok = await new Promise((resolve) => {
+        const tm = setTimeout(() => resolve(false), 1500);
+        dcA.onmessage = () => { clearTimeout(tm); resolve(true); };
+        dcA.send('ping:' + i);
+      });
+      const ms = Math.max(1, Math.round(performance.now() - t0));
+      samples.push({ ok, ms: ok ? ms : Infinity, candidateType: 'host' });
+    }
+
+    const stats = TD.computePingStats(samples);
+    if (st) {
+      st.textContent = stats.ok ? 'PASS — DataChannel OK' : 'FAIL';
+      st.style.color = stats.ok ? 'var(--g)' : 'var(--r)';
+    }
+    if (rttEl) {
+      rttEl.textContent = stats.ok
+        ? `avg ${stats.avgMs}ms (min ${stats.minMs} / max ${stats.maxMs} · ${stats.lossPct}% loss)`
+        : 'Timeout';
+    }
+    if (pairEl) pairEl.textContent = `Local ICE (${pcA.iceConnectionState})`;
+  } catch (err) {
+    if (st) { st.textContent = 'ERROR: ' + (err.message || err); st.style.color = 'var(--r)'; }
+    if (rttEl) rttEl.textContent = '--';
+    if (pairEl) pairEl.textContent = '--';
+  } finally {
+    try { pcA && pcA.close(); } catch (_) {}
+    try { pcB && pcB.close(); } catch (_) {}
+    if (btn) { btn.disabled = false; btn.textContent = 'Run WebRTC Loopback'; }
+  }
+}
+
+function playTestTone() {
+  const spk = g('spkStatus');
+  try {
+    if (testToneCtx) { try { testToneCtx.close(); } catch (_) {} }
+    testToneCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = testToneCtx.currentTime;
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((freq, idx) => {
+      const osc = testToneCtx.createOscillator();
+      const gain = testToneCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.13);
+      osc.connect(gain);
+      gain.connect(testToneCtx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.14);
+    });
+    if (spk) { spk.textContent = 'Playing chime…'; spk.style.color = 'var(--g)'; }
+    setTimeout(() => {
+      if (spk && spk.textContent === 'Playing chime…') {
+        spk.textContent = 'Chime played OK';
+      }
+    }, 550);
+  } catch (err) {
+    if (spk) { spk.textContent = 'Audio error: ' + err.message; spk.style.color = 'var(--r)'; }
+  }
+}
+
+function toggleTestRingtone() {
+  const btn = g('testRingBtn');
+  const spk = g('spkStatus');
+  if (testRingAudio) {
+    testRingAudio.pause();
+    testRingAudio.currentTime = 0;
+    testRingAudio = null;
+    if (btn) btn.textContent = 'Test Ringtone';
+    if (spk) { spk.textContent = 'Stopped'; spk.style.color = ''; }
+    return;
+  }
+  try {
+    testRingAudio = new Audio(RING_URL);
+    testRingAudio.loop = true;
+    testRingAudio.volume = 0.7;
+    testRingAudio.play().then(() => {
+      if (btn) btn.textContent = 'Stop Ringtone';
+      if (spk) { spk.textContent = 'Playing ringtone.mp3'; spk.style.color = 'var(--g)'; }
+    }).catch((err) => {
+      testRingAudio = null;
+      if (spk) { spk.textContent = 'Playback failed: ' + err.message; spk.style.color = 'var(--r)'; }
+    });
+  } catch (err) {
+    if (spk) { spk.textContent = 'Ringtone error'; spk.style.color = 'var(--r)'; }
+  }
+}
+
+async function toggleTestCamera() {
+  const btn = g('testCamBtn');
+  const st = g('testCamStatus');
+  const vid = g('testCamVideo');
+  if (testCamStream) {
+    testCamStream.getTracks().forEach((t) => t.stop());
+    testCamStream = null;
+    if (vid) { vid.pause(); vid.srcObject = null; vid.style.display = 'none'; }
+    if (btn) btn.textContent = 'Start Camera Test';
+    if (st) { st.textContent = 'Stopped'; st.style.color = ''; }
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (st) { st.textContent = 'Camera API unavailable'; st.style.color = 'var(--r)'; }
+    return;
+  }
+  if (st) { st.textContent = 'Requesting camera…'; st.style.color = 'var(--y)'; }
+  try {
+    testCamStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+    const track = testCamStream.getVideoTracks()[0];
+    const settings = track.getSettings ? track.getSettings() : {};
+    if (vid) {
+      vid.srcObject = testCamStream;
+      vid.style.display = 'block';
+      vid.play().catch(() => {});
+    }
+    const resStr = settings.width && settings.height ? ` (${settings.width}x${settings.height})` : '';
+    if (st) { st.textContent = 'OK: ' + (track.label || 'Camera') + resStr; st.style.color = 'var(--g)'; }
+    if (btn) btn.textContent = 'Stop Camera Test';
+  } catch (err) {
+    if (st) { st.textContent = 'ERROR: ' + (err.name || err.message); st.style.color = 'var(--r)'; }
+  }
+}
+
+function updateEnvCapabilities() {
+  const setCap = (id, ok, text) => {
+    const el = g(id);
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = ok ? 'var(--g)' : 'var(--r)';
+  };
+  const hasRtc = typeof RTCPeerConnection === 'function';
+  const hasMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  const isSec = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  setCap('capWebrtc', hasRtc, hasRtc ? 'Supported' : 'Missing');
+  setCap('capMedia', hasMedia, hasMedia ? 'Available' : 'Unavailable');
+  setCap('capSecure', isSec, isSec ? 'Yes (' + location.protocol.replace(':', '') + ')' : 'No (HTTP)');
+  setCap('capOnline', navigator.onLine, navigator.onLine ? 'Online' : 'Offline');
+  updateTestSummaryUI();
+}
+
+function copyDiagnosticsReport() {
+  const lines = ['DIRECT P2P Diagnostics Report', 'Generated: ' + new Date().toISOString(), ''];
+  if (lastNatInfo) lines.push(`NAT: ${lastNatInfo.type} (${lastNatInfo.detail})`);
+  lines.push('Active ICE: ' + JSON.stringify(ICE.map((i) => i.urls)));
+  lines.push('', '--- TURN / STUN ---');
+  for (const srv of getAllServers()) {
+    const rec = serverStatsCache.get(serverKey(srv));
+    const detail = rec ? TD.formatPingDetail(rec.stats) : 'Not tested';
+    lines.push(`${srv.label} [${srv.urls}]: ${detail}`);
+  }
+  lines.push('', '--- Resources ---');
+  for (const res of OTHER_RESOURCES) {
+    const r = resourceStatsCache.get(res.label);
+    lines.push(`${res.label}: ${r ? (r.ok ? r.ms + 'ms' : 'FAIL') : 'Not tested'}`);
+  }
+  const text = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast('Diagnostics report copied')).catch(() => toast('Copy failed', 'e'));
+  } else {
+    toast('Clipboard unavailable', 'e');
+  }
 }
 
 // ── SCREENS ────────────────────────────────────────────────────────────────
@@ -3434,6 +4545,7 @@ const MAX=200;
 
 function scr(id){
   if(id!=='s4'&&micTestStream) micTestStop();
+  if(id!=='s0') stopTestMedia();
   const current = document.querySelector('.scr.on');
   const next = g(id);
   if (!next) return;
